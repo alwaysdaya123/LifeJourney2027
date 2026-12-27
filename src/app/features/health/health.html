@@ -1,0 +1,516 @@
+<div class="health-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Health & Fitness</h1>
+      <p>Track your fitness activities and build healthier routines.</p>
+    </div>
+  </div>
+
+  <!-- Health statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">⚖️</div>
+      <div>
+        <p>Latest Weight</p>
+        <h2>
+          {{ latestWeight !== null ? (latestWeight + ' kg') : '--' }}
+        </h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">💧</div>
+      <div>
+        <p>Today's Water</p>
+        <h2>{{ waterIntake }} ml</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">🏃</div>
+      <div>
+        <p>Exercise Today</p>
+        <h2>{{ todayExerciseMinutes }} min</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">🔥</div>
+      <div>
+        <p>Exercise Sessions</p>
+        <h2>{{ totalExerciseSessions }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="tabs">
+    <button
+      [class.active]="activeTab === 'overview'"
+      (click)="setTab('overview')">
+      Overview
+    </button>
+
+    <button
+      [class.active]="activeTab === 'weight'"
+      (click)="setTab('weight')">
+      Weight Tracker
+    </button>
+
+    <button
+      [class.active]="activeTab === 'water'"
+      (click)="setTab('water')">
+      Water Intake
+    </button>
+
+    <button
+      [class.active]="activeTab === 'exercise'"
+      (click)="setTab('exercise')">
+      Exercise
+    </button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section *ngIf="activeTab === 'overview'">
+
+    <div class="overview-grid">
+
+      <!-- Weight -->
+      <div class="health-card">
+
+        <div class="card-heading">
+          <div>
+            <h3>Weight Progress</h3>
+            <p>Monitor your recorded measurements.</p>
+          </div>
+
+          <button class="primary-btn small" (click)="openWeightForm()">
+            + Add
+          </button>
+        </div>
+
+        <div class="weight-value">
+          {{ latestWeight !== null ? latestWeight + ' kg' : '--' }}
+        </div>
+
+        <p class="muted" *ngIf="weightChange !== null">
+          Change from previous record:
+          <strong>{{ weightChange > 0 ? '+' : '' }}{{ weightChange }} kg</strong>
+        </p>
+
+        <p class="muted" *ngIf="weightChange === null">
+          Add at least two records to compare measurements.
+        </p>
+
+        <div class="goal-summary">
+          <span>Target Weight</span>
+          <strong>
+            {{ targetWeight !== null ? targetWeight + ' kg' : 'Not set' }}
+          </strong>
+        </div>
+
+        <button class="text-btn" (click)="openGoalForm()">
+          Set Fitness Goal
+        </button>
+
+      </div>
+
+      <!-- Water -->
+      <div class="health-card">
+
+        <div class="card-heading">
+          <div>
+            <h3>Water Intake</h3>
+            <p>Today's hydration record.</p>
+          </div>
+          <span class="water-icon">💧</span>
+        </div>
+
+        <div class="water-value">
+          {{ waterIntake }} <span>/ {{ waterTarget }} ml</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill water-fill"
+               [style.width.%]="waterPercentage">
+          </div>
+        </div>
+
+        <p class="muted">{{ waterPercentage }}% of daily target</p>
+
+        <button class="text-btn" (click)="setTab('water')">
+          Update Water Intake
+        </button>
+
+      </div>
+
+      <!-- Exercise -->
+      <div class="health-card">
+
+        <div class="card-heading">
+          <div>
+            <h3>Exercise Summary</h3>
+            <p>Today's recorded activities.</p>
+          </div>
+          <span class="exercise-icon">🏃</span>
+        </div>
+
+        <div class="exercise-value">
+          {{ todayExerciseMinutes }} <span>minutes</span>
+        </div>
+
+        <div class="goal-summary">
+          <span>Recorded sessions</span>
+          <strong>{{ todayExercises.length }}</strong>
+        </div>
+
+        <div class="goal-summary">
+          <span>Estimated calories</span>
+          <strong>{{ todayCalories }} kcal</strong>
+        </div>
+
+        <button class="text-btn" (click)="setTab('exercise')">
+          View Exercise History
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WEIGHT TRACKER -->
+  <section *ngIf="activeTab === 'weight'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Weight Tracker</h2>
+        <p>Record your measurements and track changes.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openWeightForm()">
+        + Add Weight
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showWeightForm">
+
+      <h3>New Weight Record</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input
+            type="number"
+            min="0.1"
+            step="0.1"
+            [(ngModel)]="newWeight.weight"
+            placeholder="Enter weight">
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="newWeight.date">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Notes</label>
+          <input
+            [(ngModel)]="newWeight.note"
+            placeholder="Optional notes">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn"
+                (click)="showWeightForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveWeight()">
+          Save Record
+        </button>
+      </div>
+
+    </div>
+
+    <div class="form-card" *ngIf="showGoalForm">
+
+      <h3>Fitness Goal Settings</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Target Weight (kg)</label>
+          <input
+            type="number"
+            min="0.1"
+            step="0.1"
+            [(ngModel)]="targetWeight"
+            placeholder="Enter target weight">
+        </div>
+
+        <div class="form-group">
+          <label>Target Date</label>
+          <input type="date" [(ngModel)]="targetDate">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn"
+                (click)="showGoalForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveGoal()">
+          Save Goal
+        </button>
+      </div>
+
+    </div>
+
+    <div class="goal-progress-card" *ngIf="targetWeight !== null">
+      <h3>Fitness Goal Progress</h3>
+
+      <p>
+        Latest: {{ latestWeight !== null ? latestWeight + ' kg' : 'Not recorded' }}
+        · Target: {{ targetWeight }} kg
+      </p>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="weightProgress ?? 0">
+        </div>
+      </div>
+
+      <strong>
+        {{ weightProgress !== null ? weightProgress + '%' : 'Add weight records to see progress' }}
+      </strong>
+
+      <p class="muted" *ngIf="targetDate">
+        Target date: {{ targetDate }}
+      </p>
+    </div>
+
+    <div class="table-card">
+
+      <h3>Weight History</h3>
+
+      <div class="empty-state" *ngIf="weightRecords.length === 0">
+        <div>⚖️</div>
+        <h3>No weight records</h3>
+        <p>Add your first measurement to begin tracking.</p>
+      </div>
+
+      <div class="record-list" *ngIf="weightRecords.length > 0">
+
+        <div class="record-row"
+             *ngFor="let record of latestWeightRecords">
+
+          <div>
+            <strong>{{ record.weight }} kg</strong>
+            <p>{{ record.date }}</p>
+            <small *ngIf="record.note">{{ record.note }}</small>
+          </div>
+
+          <button class="delete-btn"
+                  (click)="deleteWeight(record.id)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WATER TRACKER -->
+  <section *ngIf="activeTab === 'water'">
+
+    <div class="water-card">
+
+      <div class="water-large-icon">💧</div>
+
+      <h2>Daily Water Tracker</h2>
+      <p>Record the water you drink throughout the day.</p>
+
+      <div class="water-total">
+        {{ waterIntake }} <span>ml</span>
+      </div>
+
+      <div class="progress-track large">
+        <div class="progress-fill water-fill"
+             [style.width.%]="waterPercentage">
+        </div>
+      </div>
+
+      <p class="muted">
+        {{ waterPercentage }}% of {{ waterTarget }} ml target
+      </p>
+
+      <div class="water-buttons">
+        <button (click)="addWater(150)">+150 ml</button>
+        <button (click)="addWater(250)">+250 ml</button>
+        <button (click)="addWater(500)">+500 ml</button>
+      </div>
+
+      <div class="water-settings">
+        <label>Daily water target (ml)</label>
+
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="waterTarget">
+
+        <button class="primary-btn"
+                (click)="saveWaterTarget()">
+          Update Target
+        </button>
+      </div>
+
+      <button class="reset-btn" (click)="resetWater()">
+        Reset Today's Intake
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- EXERCISE TRACKER -->
+  <section *ngIf="activeTab === 'exercise'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Exercise Tracker</h2>
+        <p>Record your daily physical activities.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openExerciseForm()">
+        + Add Exercise
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showExerciseForm">
+
+      <h3>New Exercise Record</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Activity</label>
+          <select [(ngModel)]="newExercise.activity">
+            <option *ngFor="let activity of activities"
+                    [value]="activity">
+              {{ activity }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="newExercise.duration">
+        </div>
+
+        <div class="form-group">
+          <label>Estimated Calories (kcal)</label>
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="newExercise.calories">
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="newExercise.date">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Notes</label>
+          <input
+            [(ngModel)]="newExercise.note"
+            placeholder="Optional exercise notes">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn"
+                (click)="showExerciseForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveExercise()">
+          Save Exercise
+        </button>
+      </div>
+
+    </div>
+
+    <div class="exercise-summary">
+      <div>
+        <p>Today's Duration</p>
+        <h2>{{ todayExerciseMinutes }} min</h2>
+      </div>
+
+      <div>
+        <p>Today's Sessions</p>
+        <h2>{{ todayExercises.length }}</h2>
+      </div>
+
+      <div>
+        <p>Estimated Calories</p>
+        <h2>{{ todayCalories }} kcal</h2>
+      </div>
+    </div>
+
+    <div class="table-card">
+
+      <h3>Exercise History</h3>
+
+      <div class="empty-state" *ngIf="exerciseRecords.length === 0">
+        <div>🏃</div>
+        <h3>No exercise records</h3>
+        <p>Add your first activity to start tracking.</p>
+      </div>
+
+      <div class="record-list"
+           *ngIf="exerciseRecords.length > 0">
+
+        <div class="record-row"
+             *ngFor="let record of latestExerciseRecords">
+
+          <div>
+            <strong>{{ record.activity }}</strong>
+            <p>{{ record.date }} · {{ record.duration }} minutes</p>
+            <small>
+              {{ record.calories }} estimated kcal
+              <span *ngIf="record.note"> · {{ record.note }}</span>
+            </small>
+          </div>
+
+          <button class="delete-btn"
+                  (click)="deleteExercise(record.id)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

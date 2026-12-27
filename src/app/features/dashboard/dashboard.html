@@ -1,0 +1,341 @@
+
+<div class="dashboard">
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div>
+      <span class="welcome-label">YOUR PERSONAL LIFE MANAGEMENT SYSTEM</span>
+      <h1>Welcome to LifeJourney2027 👋</h1>
+      <p>Your life. Your goals. Your progress.</p>
+      <p class="welcome-description">
+        Stay focused, manage your priorities and make every day count.
+      </p>
+    </div>
+
+    <div class="welcome-date">
+      <span>Today's Date</span>
+      <strong>{{ todayDate }}</strong>
+    </div>
+  </section>
+
+  <!-- Main Statistics -->
+  <section class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon" [ngClass]="stat.color">
+        {{ stat.icon }}
+      </div>
+
+      <div class="stat-content">
+        <p>{{ stat.title }}</p>
+        <h2>{{ stat.value }}</h2>
+        <span>{{ stat.subtitle }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard Grid -->
+  <section class="dashboard-grid">
+
+    <!-- Goals -->
+    <div class="dashboard-card goals-card">
+      <div class="card-heading">
+        <div>
+          <h2>🎯 My Goals</h2>
+          <p>Track your personal goals</p>
+        </div>
+        <a routerLink="/goals">View All →</a>
+      </div>
+
+      <div class="goal-summary">
+        <div>
+          <strong>{{ totalGoals }}</strong>
+          <span>Total Goals</span>
+        </div>
+        <div>
+          <strong>{{ completedGoals }}</strong>
+          <span>Completed</span>
+        </div>
+        <div>
+          <strong>{{ goalPercentage }}%</strong>
+          <span>Average Progress</span>
+        </div>
+      </div>
+
+      <div *ngIf="goals.length > 0; else noGoals">
+        <div class="goal-item" *ngFor="let goal of goals">
+          <div class="goal-info">
+            <div>
+              <strong>{{ goal.name }}</strong>
+              <span>{{ goal.category }}</span>
+            </div>
+            <strong>{{ goal.progress }}%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="goal.progress"
+              [style.background]="goal.color">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noGoals>
+        <div class="empty-state">
+          <p>No goals added yet.</p>
+          <a routerLink="/goals">Create your first goal</a>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Finance -->
+    <div class="dashboard-card finance-card">
+      <div class="card-heading">
+        <div>
+          <h2>💰 Annual Savings</h2>
+          <p>Your financial progress</p>
+        </div>
+        <a routerLink="/finance">View Finance →</a>
+      </div>
+
+      <div class="savings-total">
+        <span>Total Savings</span>
+        <h2>{{ formatCurrency(totalSavings) }}</h2>
+      </div>
+
+      <div class="savings-details">
+        <div>
+          <span>Annual Target</span>
+          <strong>{{ formatCurrency(savingsTarget) }}</strong>
+        </div>
+
+        <div>
+          <span>Remaining</span>
+          <strong>{{ formatCurrency(remainingSavings) }}</strong>
+        </div>
+      </div>
+
+      <div class="progress-track savings-track">
+        <div
+          class="progress-fill savings-fill"
+          [style.width.%]="savingsPercentage">
+        </div>
+      </div>
+
+      <div class="progress-caption">
+        <span>{{ savingsPercentage }}% achieved</span>
+        <span>{{ formatCurrency(savingsTarget) }}</span>
+      </div>
+    </div>
+
+    <!-- Daily Tasks -->
+    <div class="dashboard-card tasks-card">
+      <div class="card-heading">
+        <div>
+          <h2>📅 Daily Tasks</h2>
+          <p>Today's productivity</p>
+        </div>
+        <a routerLink="/daily-tasks">View All →</a>
+      </div>
+
+      <div class="task-summary">
+        <strong>{{ completedTasks }}/{{ dailyTasks.length }}</strong>
+        <span>Tasks completed</span>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill task-fill"
+          [style.width.%]="taskPercentage">
+        </div>
+      </div>
+
+      <div class="task-list">
+        <div class="task-item" *ngFor="let task of dailyTasks; let i = index">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="toggleTask(i)">
+
+            <span [class.completed-text]="task.completed">
+              {{ task.name }}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <p class="empty-state" *ngIf="dailyTasks.length === 0">
+        No tasks available. Add your daily tasks.
+      </p>
+    </div>
+
+    <!-- Habits -->
+    <div class="dashboard-card habits-card">
+      <div class="card-heading">
+        <div>
+          <h2>🔥 Daily Habits</h2>
+          <p>Build consistent routines</p>
+        </div>
+        <a routerLink="/habits">View All →</a>
+      </div>
+
+      <div class="habit-summary">
+        <strong>{{ completedHabits }}/{{ habits.length }}</strong>
+        <span>Habits completed today</span>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill habit-fill"
+          [style.width.%]="habitPercentage">
+        </div>
+      </div>
+
+      <div class="habit-list">
+        <div class="habit-item" *ngFor="let habit of habits; let i = index">
+          <span>{{ habit.name }}</span>
+
+          <button
+            type="button"
+            [class.habit-done]="habit.completed"
+            (click)="toggleHabit(i)">
+            {{ habit.completed ? '✓ Done' : 'Mark Done' }}
+          </button>
+        </div>
+      </div>
+
+      <p class="empty-state" *ngIf="habits.length === 0">
+        Add habits to start building consistency.
+      </p>
+    </div>
+
+    <!-- Career -->
+    <div class="dashboard-card career-card">
+      <div class="card-heading">
+        <div>
+          <h2>💼 Career Development</h2>
+          <p>Your professional growth</p>
+        </div>
+        <a routerLink="/career">View Career →</a>
+      </div>
+
+      <div class="career-stats">
+        <div>
+          <strong>{{ careerApplications }}</strong>
+          <span>Job Applications</span>
+        </div>
+
+        <div>
+          <strong>{{ careerSkills }}</strong>
+          <span>Skills Tracked</span>
+        </div>
+      </div>
+
+      <p class="card-description">
+        Keep improving your skills, tracking opportunities and moving
+        towards your career goals.
+      </p>
+    </div>
+
+    <!-- Health -->
+    <div class="dashboard-card health-card">
+      <div class="card-heading">
+        <div>
+          <h2>❤️ Health & Fitness</h2>
+          <p>Your fitness journey</p>
+        </div>
+        <a routerLink="/health">View Health →</a>
+      </div>
+
+      <div class="health-stats">
+        <div>
+          <strong>{{ totalWeightRecords }}</strong>
+          <span>Weight Records</span>
+        </div>
+
+        <div>
+          <strong>{{ totalExerciseSessions }}</strong>
+          <span>Exercise Sessions</span>
+        </div>
+      </div>
+
+      <p class="card-description">
+        Track your fitness progress and maintain healthy daily habits.
+      </p>
+    </div>
+
+    <!-- Achievements -->
+    <div class="dashboard-card achievements-card">
+      <div class="card-heading">
+        <div>
+          <h2>🏆 Achievements</h2>
+          <p>Celebrate your progress</p>
+        </div>
+        <a routerLink="/achievements">View All →</a>
+      </div>
+
+      <div class="achievement-total">
+        <strong>{{ totalAchievements }}</strong>
+        <span>Achievements recorded</span>
+      </div>
+
+      <p class="card-description">
+        Every milestone matters. Record your wins and reflect on your growth.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Monthly Savings -->
+  <section class="dashboard-card monthly-card">
+    <div class="card-heading">
+      <div>
+        <h2>📊 Monthly Savings Plan</h2>
+        <p>Compare your monthly targets with actual savings</p>
+      </div>
+      <a routerLink="/finance">Manage Finance →</a>
+    </div>
+
+    <div class="monthly-table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Target</th>
+            <th>Actual</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let month of monthlySavings">
+            <td>{{ month.month }}</td>
+            <td>{{ formatCurrency(month.target) }}</td>
+            <td>{{ formatCurrency(month.actual) }}</td>
+            <td>
+              <div class="monthly-progress">
+                <div class="progress-track">
+                  <div
+                    class="progress-fill savings-fill"
+                    [style.width.%]="getMonthlyPercentage(month)">
+                  </div>
+                </div>
+
+                <span>{{ getMonthlyPercentage(month) }}%</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <p>LifeJourney2027 — Your life. Your goals. Your progress.</p>
+    <span>Small steps every day create remarkable results.</span>
+  </footer>
+
+</div>

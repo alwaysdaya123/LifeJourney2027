@@ -1,0 +1,203 @@
+<div class="habits-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Habits</h1>
+      <p>Build consistent routines. Small actions create big changes.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add New Habit
+    </button>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">📋</div>
+      <div>
+        <p>Total Habits</p>
+        <h2>{{ totalHabits }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">✅</div>
+      <div>
+        <p>Completed Today</p>
+        <h2>{{ completedToday }} / {{ totalHabits }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">📈</div>
+      <div>
+        <p>Today's Progress</p>
+        <h2>{{ completionPercentage }}%</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Daily progress -->
+  <div class="progress-card">
+    <div class="progress-heading">
+      <div>
+        <h3>Today's Habit Progress</h3>
+        <p>Keep moving forward, one habit at a time.</p>
+      </div>
+
+      <strong>{{ completedToday }} of {{ totalHabits }}</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="completionPercentage">
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <h2>{{ editingId ? 'Edit Habit' : 'Create New Habit' }}</h2>
+      <button class="close-btn" (click)="closeForm()">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Habit Name</label>
+        <input
+          type="text"
+          [(ngModel)]="newHabit.title"
+          placeholder="Example: Walk for 30 minutes">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newHabit.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Frequency</label>
+        <select [(ngModel)]="newHabit.frequency">
+          <option *ngFor="let frequency of frequencies" [value]="frequency">
+            {{ frequency }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>
+          Target Count
+          <span class="hint">(times per selected period)</span>
+        </label>
+
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="newHabit.targetCount">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveHabit()">
+        {{ editingId ? 'Update Habit' : 'Save Habit' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Habits list -->
+  <div class="section-heading">
+    <div>
+      <h2>Your Habits</h2>
+      <p>Track your progress and maintain consistency.</p>
+    </div>
+  </div>
+
+  <div class="habits-grid" *ngIf="habits.length > 0; else emptyState">
+
+    <div class="habit-card" *ngFor="let habit of habits">
+
+      <div class="habit-top">
+        <div>
+          <span class="category-label">{{ habit.category }}</span>
+          <h3>{{ habit.title }}</h3>
+        </div>
+
+        <div class="habit-actions">
+          <button title="Edit habit" (click)="editHabit(habit)">✏️</button>
+          <button title="Delete habit" (click)="deleteHabit(habit.id)">🗑️</button>
+        </div>
+      </div>
+
+      <div class="habit-meta">
+        <span>🔁 {{ habit.frequency }}</span>
+        <span>🎯 Target: {{ habit.targetCount }} time(s)</span>
+      </div>
+
+      <div class="habit-progress-info">
+        <span>{{ getFrequencyLabel(habit) }} progress</span>
+        <strong>
+          {{ getPeriodCompletions(habit) }} / {{ habit.targetCount }}
+        </strong>
+      </div>
+
+      <div class="habit-progress-track">
+        <div
+          class="habit-progress-fill"
+          [style.width.%]="getProgress(habit)">
+        </div>
+      </div>
+
+      <div class="habit-footer">
+
+        <span class="streak" *ngIf="habit.frequency === 'Daily'">
+          🔥 {{ getCurrentStreak(habit) }} day streak
+        </span>
+
+        <span class="streak" *ngIf="habit.frequency !== 'Daily'">
+          📅 {{ habit.frequency }} habit
+        </span>
+
+        <button
+          class="complete-btn"
+          [class.completed]="isCompletedToday(habit)"
+          (click)="toggleToday(habit)">
+
+          {{ isCompletedToday(habit) ? '✓ Completed' : 'Mark Complete' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <div>🌱</div>
+      <h3>No habits created yet</h3>
+      <p>Create your first habit and start building a better routine.</p>
+      <button class="primary-btn" (click)="openAddForm()">
+        Create Your First Habit
+      </button>
+    </div>
+  </ng-template>
+
+</div>

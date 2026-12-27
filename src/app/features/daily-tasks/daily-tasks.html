@@ -1,0 +1,244 @@
+<div class="tasks-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Daily Tasks</h1>
+      <p>Plan your day, prioritize your work and get things done.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add New Task
+    </button>
+  </div>
+
+  <!-- Summary -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">📋</div>
+      <div>
+        <p>Total Tasks</p>
+        <h2>{{ totalTasks }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">⏳</div>
+      <div>
+        <p>Pending</p>
+        <h2>{{ pendingTasks }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">⚡</div>
+      <div>
+        <p>In Progress</p>
+        <h2>{{ inProgressTasks }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div>
+        <p>Completed</p>
+        <h2>{{ completedTasks }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Completion -->
+  <div class="completion-card">
+    <div class="completion-heading">
+      <div>
+        <h3>Task Completion</h3>
+        <p>Your overall task completion progress.</p>
+      </div>
+
+      <strong>{{ completionPercentage }}%</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="completionPercentage">
+      </div>
+    </div>
+
+    <p class="overdue-message" *ngIf="overdueTasks > 0">
+      ⚠️ You have {{ overdueTasks }} overdue task(s).
+    </p>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <h2>{{ editingId ? 'Edit Task' : 'Create New Task' }}</h2>
+      <button class="close-btn" (click)="closeForm()">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Task Title</label>
+        <input
+          type="text"
+          [(ngModel)]="newTask.title"
+          placeholder="Enter task title">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea
+          rows="3"
+          [(ngModel)]="newTask.description"
+          placeholder="Add task details">
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newTask.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Priority</label>
+        <select [(ngModel)]="newTask.priority">
+          <option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" [(ngModel)]="newTask.dueDate">
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="newTask.status">
+          <option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="closeForm()">Cancel</button>
+
+      <button class="primary-btn" (click)="saveTask()">
+        {{ editingId ? 'Update Task' : 'Save Task' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-card">
+
+    <div>
+      <h2>Task List</h2>
+      <p>Manage and update your tasks.</p>
+    </div>
+
+    <div class="filters">
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All Statuses</option>
+        <option *ngFor="let status of statuses" [value]="status">
+          {{ status }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="selectedPriority">
+        <option value="All">All Priorities</option>
+        <option *ngFor="let priority of priorities" [value]="priority">
+          {{ priority }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Tasks -->
+  <div class="task-list" *ngIf="filteredTasks.length > 0; else emptyTasks">
+
+    <div class="task-card" *ngFor="let task of filteredTasks">
+
+      <div class="task-main">
+
+        <div class="task-title-section">
+          <span class="task-category">{{ task.category }}</span>
+          <h3>{{ task.title }}</h3>
+
+          <p *ngIf="task.description">
+            {{ task.description }}
+          </p>
+        </div>
+
+        <div class="task-badges">
+          <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+            {{ task.priority }} Priority
+          </span>
+
+          <span class="status-badge" [ngClass]="getStatusClass(task.status)">
+            {{ task.status }}
+          </span>
+        </div>
+
+      </div>
+
+      <div class="task-bottom">
+
+        <div class="due-date">
+          📅 Due: {{ task.dueDate }}
+
+          <span class="overdue-label" *ngIf="isOverdue(task)">
+            Overdue
+          </span>
+        </div>
+
+        <div class="task-controls">
+
+          <select
+            [ngModel]="task.status"
+            (ngModelChange)="updateStatus(task, $event)">
+
+            <option *ngFor="let status of statuses" [value]="status">
+              {{ status }}
+            </option>
+
+          </select>
+
+          <button title="Edit task" (click)="editTask(task)">✏️</button>
+          <button title="Delete task" (click)="deleteTask(task.id)">🗑️</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <ng-template #emptyTasks>
+    <div class="empty-state">
+      <div>📝</div>
+      <h3>No tasks found</h3>
+      <p>Try changing your filters or create a new task.</p>
+
+      <button class="primary-btn" (click)="openAddForm()">
+        Add Your First Task
+      </button>
+    </div>
+  </ng-template>
+
+</div>

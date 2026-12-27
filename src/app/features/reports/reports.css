@@ -1,0 +1,411 @@
+.reports-page {
+  max-width: 1400px;
+  margin: auto;
+  color: #172033;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.page-heading p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.export-btn {
+  background: #172554;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 150px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-group select {
+  padding: 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  background: white;
+}
+
+.report-label {
+  margin-left: auto;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  padding-bottom: 10px;
+}
+
+.overall-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(120deg, #172554, #1e40af);
+  color: white;
+  border-radius: 13px;
+  padding: 27px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  opacity: 0.8;
+}
+
+.overall-card h2 {
+  font-size: 39px;
+  margin: 9px 0;
+}
+
+.overall-card p {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.overall-progress {
+  width: 40%;
+}
+
+.progress-track {
+  height: 10px;
+  width: 100%;
+  border-radius: 20px;
+  background: #e8edf5;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #60a5fa;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.overall-progress .progress-track {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.overall-progress span {
+  display: block;
+  margin-top: 9px;
+  font-size: 11px;
+  text-align: right;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.blue { background: #e8f0ff; }
+.green { background: #e6f8ed; }
+.orange { background: #fff1df; }
+.purple { background: #f1eaff; }
+
+.summary-card > p {
+  color: #718096;
+  font-size: 12px;
+}
+
+.summary-card h2 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.summary-card > span {
+  font-size: 11px;
+  color: #8793a5;
+}
+
+.mini-track {
+  height: 6px;
+  background: #edf1f7;
+  border-radius: 10px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.blue-fill { background: #3b82f6; }
+.green-fill { background: #16a34a; }
+.orange-fill { background: #f59e0b; }
+.purple-fill { background: #8b5cf6; }
+
+.section-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: #718096;
+}
+
+.section-icon {
+  font-size: 27px;
+}
+
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.finance-summary > div {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 9px;
+}
+
+.finance-summary span {
+  color: #718096;
+  font-size: 11px;
+}
+
+.finance-summary h3 {
+  font-size: 19px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.savings-progress .progress-track {
+  height: 12px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.chart-area {
+  display: flex;
+  height: 230px;
+  gap: 15px;
+  padding-top: 10px;
+}
+
+.chart-y-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 27px;
+  color: #8793a5;
+  font-size: 10px;
+}
+
+.bar-chart {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  border-bottom: 1px solid #dce3ed;
+}
+
+.bar-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.bar-value {
+  font-size: 9px;
+  color: #64748b;
+  height: 18px;
+  overflow: hidden;
+}
+
+.bar-container {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: min(70%, 27px);
+  min-height: 0;
+  background: #3b82f6;
+  border-radius: 5px 5px 0 0;
+}
+
+.bar-month {
+  color: #718096;
+  font-size: 10px;
+  padding: 9px 0;
+}
+
+.chart-note {
+  color: #8793a5;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.growth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.growth-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  padding: 17px;
+  border-radius: 9px;
+}
+
+.growth-item > span {
+  font-size: 27px;
+}
+
+.growth-item p {
+  color: #718096;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.growth-item h3 {
+  font-size: 19px;
+}
+
+.disclaimer {
+  padding: 17px;
+  margin-bottom: 25px;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.disclaimer strong {
+  font-size: 13px;
+}
+
+.disclaimer p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+@media (max-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .page-heading,
+  .overall-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .overall-progress {
+    width: 100%;
+  }
+
+  .filter-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .report-label {
+    margin-left: 0;
+  }
+
+  .summary-grid,
+  .finance-summary,
+  .growth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-chart {
+    gap: 3px;
+  }
+
+  .bar-month {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,165 @@
+<div class="goals-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL PLANNING</span>
+      <h1>My Goals 🎯</h1>
+      <p>Turn your ambitions into achievable milestones.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Create New Goal
+    </button>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <span>Total Goals</span>
+      <h2>{{ goals.length }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>Active Goals</span>
+      <h2>{{ activeGoals }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>Completed Goals</span>
+      <h2>{{ completedGoals }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Add / Edit Form -->
+  <div class="form-panel" *ngIf="showForm">
+
+    <div class="form-heading">
+      <h2>{{ editingId ? 'Edit Goal' : 'Create New Goal' }}</h2>
+      <button class="close-btn" (click)="showForm = false">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Goal Title *</label>
+        <input
+          type="text"
+          [(ngModel)]="newGoal.title"
+          placeholder="Example: Learn .NET Web API">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newGoal.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Target Date *</label>
+        <input type="date" [(ngModel)]="newGoal.targetDate">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea
+          [(ngModel)]="newGoal.description"
+          placeholder="Describe what you want to achieve...">
+        </textarea>
+      </div>
+
+      <div class="form-group full-width" *ngIf="editingId">
+        <label>Progress: {{ newGoal.progress }}%</label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          [(ngModel)]="newGoal.progress">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="showForm = false">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveGoal()">
+        {{ editingId ? 'Update Goal' : 'Save Goal' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Goal List -->
+  <div class="goals-grid">
+
+    <div class="goal-card" *ngFor="let goal of goals">
+
+      <div class="goal-card-top">
+        <span class="category-badge">{{ goal.category }}</span>
+
+        <span class="status-badge"
+          [class.completed-status]="goal.status === 'Completed'">
+          {{ goal.status }}
+        </span>
+      </div>
+
+      <h3>{{ goal.title }}</h3>
+      <p class="description">{{ goal.description }}</p>
+
+      <div class="target-date">
+        <span>Target date</span>
+        <strong>{{ goal.targetDate | date:'dd MMM yyyy' }}</strong>
+      </div>
+
+      <div class="progress-heading">
+        <span>Goal Progress</span>
+        <strong>{{ goal.progress }}%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="goal.progress">
+        </div>
+      </div>
+
+      <div class="progress-controls">
+        <button
+          class="progress-btn"
+          (click)="updateProgress(goal, goal.progress - 10)">
+          -10%
+        </button>
+
+        <button
+          class="progress-btn"
+          (click)="updateProgress(goal, goal.progress + 10)">
+          +10%
+        </button>
+      </div>
+
+      <div class="goal-actions">
+        <button class="edit-btn" (click)="editGoal(goal)">
+          Edit
+        </button>
+
+        <button class="delete-btn" (click)="deleteGoal(goal.id)">
+          Delete
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="empty-state" *ngIf="goals.length === 0">
+    <h3>No goals created yet</h3>
+    <p>Start by adding your first goal for 2027.</p>
+  </div>
+
+</div>

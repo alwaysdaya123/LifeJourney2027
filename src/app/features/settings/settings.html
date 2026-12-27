@@ -1,0 +1,360 @@
+<div class="settings-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your profile and personalize your LifeJourney2027 experience.</p>
+    </div>
+
+    <button class="primary-btn" (click)="saveSettings()">
+      Save Changes
+    </button>
+  </div>
+
+  <div class="success-message" *ngIf="saveMessage">
+    ✓ {{ saveMessage }}
+  </div>
+
+  <div class="settings-layout">
+
+    <!-- Navigation -->
+    <aside class="settings-sidebar">
+
+      <button
+        [class.active]="activeTab === 'profile'"
+        (click)="changeTab('profile')">
+        👤 Profile
+      </button>
+
+      <button
+        [class.active]="activeTab === 'appearance'"
+        (click)="changeTab('appearance')">
+        🎨 Appearance
+      </button>
+
+      <button
+        [class.active]="activeTab === 'regional'"
+        (click)="changeTab('regional')">
+        🌐 Regional Preferences
+      </button>
+
+      <button
+        [class.active]="activeTab === 'notifications'"
+        (click)="changeTab('notifications')">
+        🔔 Notifications
+      </button>
+
+      <button
+        [class.active]="activeTab === 'dashboard'"
+        (click)="changeTab('dashboard')">
+        📊 Dashboard
+      </button>
+
+      <button
+        [class.active]="activeTab === 'data'"
+        (click)="changeTab('data')">
+        💾 Data Management
+      </button>
+
+    </aside>
+
+    <!-- Settings content -->
+    <section class="settings-content">
+
+      <!-- Profile -->
+      <div *ngIf="activeTab === 'profile'">
+
+        <div class="section-heading">
+          <h2>Personal Profile</h2>
+          <p>Manage your personal and professional information.</p>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input
+              [(ngModel)]="settings.fullName"
+              placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              [(ngModel)]="settings.email"
+              placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              [(ngModel)]="settings.phone"
+              placeholder="Enter phone number">
+          </div>
+
+          <div class="form-group">
+            <label>Location</label>
+            <input
+              [(ngModel)]="settings.location"
+              placeholder="City, State">
+          </div>
+
+          <div class="form-group">
+            <label>Current Occupation</label>
+            <input
+              [(ngModel)]="settings.occupation"
+              placeholder="Enter your occupation">
+          </div>
+
+          <div class="form-group">
+            <label>Career Goal</label>
+            <input
+              [(ngModel)]="settings.careerGoal"
+              placeholder="Your long-term career goal">
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Appearance -->
+      <div *ngIf="activeTab === 'appearance'">
+
+        <div class="section-heading">
+          <h2>Appearance</h2>
+          <p>Choose how LifeJourney2027 looks.</p>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Application Theme</h3>
+            <p>Select your preferred application appearance.</p>
+          </div>
+
+          <select [(ngModel)]="settings.theme">
+            <option value="Light">Light Theme</option>
+            <option value="Dark">Dark Theme</option>
+          </select>
+        </div>
+
+        <div class="theme-preview">
+
+          <div class="preview-card light-preview">
+            <div class="preview-top"></div>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+            <strong>Light</strong>
+          </div>
+
+          <div class="preview-card dark-preview">
+            <div class="preview-top"></div>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+            <strong>Dark</strong>
+          </div>
+
+        </div>
+
+        <p class="info-text">
+          Save your settings to apply the selected theme.
+        </p>
+
+      </div>
+
+      <!-- Regional -->
+      <div *ngIf="activeTab === 'regional'">
+
+        <div class="section-heading">
+          <h2>Regional Preferences</h2>
+          <p>Configure currency, date and language preferences.</p>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Currency</label>
+            <select [(ngModel)]="settings.currency">
+              <option value="INR">INR – Indian Rupee (₹)</option>
+              <option value="USD">USD – US Dollar ($)</option>
+              <option value="EUR">EUR – Euro (€)</option>
+              <option value="GBP">GBP – British Pound (£)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Date Format</label>
+            <select [(ngModel)]="settings.dateFormat">
+              <option value="DD-MM-YYYY">DD-MM-YYYY</option>
+              <option value="MM-DD-YYYY">MM-DD-YYYY</option>
+              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Language</label>
+            <select [(ngModel)]="settings.language">
+              <option value="English">English</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+          </div>
+
+        </div>
+
+        <p class="info-text">
+          These preferences are saved locally. Applying them across all
+          application modules will be handled during integration.
+        </p>
+
+      </div>
+
+      <!-- Notifications -->
+      <div *ngIf="activeTab === 'notifications'">
+
+        <div class="section-heading">
+          <h2>Notification Preferences</h2>
+          <p>Choose which reminders and summaries you want to receive.</p>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Email Notifications</h3>
+            <p>Receive important updates through email.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.emailNotifications">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Browser Notifications</h3>
+            <p>Allow browser notification alerts.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.browserNotifications">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Goal Reminders</h3>
+            <p>Receive goal deadline reminders.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.goalReminders">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Task Reminders</h3>
+            <p>Receive daily task reminders.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.taskReminders">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Habit Reminders</h3>
+            <p>Receive habit tracking reminders.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.habitReminders">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Finance Reminders</h3>
+            <p>Receive savings and budget reminders.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.financeReminders">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Weekly Summary</h3>
+            <p>Receive weekly progress summaries.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.weeklySummary">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Monthly Summary</h3>
+            <p>Receive monthly progress summaries.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.monthlySummary">
+        </div>
+
+      </div>
+
+      <!-- Dashboard -->
+      <div *ngIf="activeTab === 'dashboard'">
+
+        <div class="section-heading">
+          <h2>Dashboard Preferences</h2>
+          <p>Customize your dashboard experience.</p>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Welcome Message</h3>
+            <p>Show the welcome message on your dashboard.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.dashboardWelcome">
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <h3>Show Completed Goals</h3>
+            <p>Include completed goals in dashboard sections.</p>
+          </div>
+          <input type="checkbox" [(ngModel)]="settings.showCompletedGoals">
+        </div>
+
+      </div>
+
+      <!-- Data -->
+      <div *ngIf="activeTab === 'data'">
+
+        <div class="section-heading">
+          <h2>Data Management</h2>
+          <p>Manage your application settings data.</p>
+        </div>
+
+        <div class="data-card">
+          <div>
+            <h3>Export Settings</h3>
+            <p>Download your current settings as a JSON file.</p>
+          </div>
+
+          <button class="secondary-btn" (click)="exportSettings()">
+            Export Settings
+          </button>
+        </div>
+
+        <div class="data-card danger-card">
+          <div>
+            <h3>Reset Settings</h3>
+            <p>Restore all preferences to their default values.</p>
+          </div>
+
+          <button class="danger-btn" (click)="resetSettings()">
+            Reset Settings
+          </button>
+        </div>
+
+        <p class="info-text">
+          Resetting settings does not delete your goals, transactions,
+          journal entries or other application records.
+        </p>
+
+      </div>
+
+      <div class="bottom-actions">
+        <button class="primary-btn" (click)="saveSettings()">
+          Save Changes
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

@@ -1,0 +1,47 @@
+
+<header class="app-header">
+
+  <div class="header-left">
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      (click)="openMenu()">
+      ☰
+    </button>
+
+    <div class="header-title">
+      <h1>LifeJourney2027</h1>
+      <p>Your life. Your goals. Your progress.</p>
+    </div>
+
+  </div>
+
+  <div class="header-right">
+
+    <div class="header-date">
+      <span>📅</span>
+      <span>{{ currentDate }}</span>
+    </div>
+
+    <a routerLink="/notifications"
+       class="notification-button"
+       title="Notifications">
+      🔔
+    </a>
+
+    <div class="profile-section">
+      <div class="profile-avatar">
+        {{ userName.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="profile-details">
+        <strong>{{ userName }}</strong>
+        <span>Personal Account</span>
+      </div>
+    </div>
+
+  </div>
+
+</header>

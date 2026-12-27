@@ -1,0 +1,236 @@
+<div class="journal-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Personal Journal</h1>
+      <p>Capture your thoughts, memories, experiences and lessons.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + New Entry
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon purple">📔</div>
+      <div>
+        <p>Total Entries</p>
+        <h2>{{ totalEntries }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">📅</div>
+      <div>
+        <p>Today's Entries</p>
+        <h2>{{ todayEntries }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">🗓️</div>
+      <div>
+        <p>This Month</p>
+        <h2>{{ currentMonthEntries }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">🏷️</div>
+      <div>
+        <p>Unique Tags</p>
+        <h2>{{ uniqueTags }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Latest mood -->
+  <div class="mood-banner">
+    <div>
+      <span class="banner-label">YOUR MOST COMMON RECORDED MOOD</span>
+      <h2>{{ mostCommonMood }}</h2>
+      <p>Based on your saved journal entries.</p>
+    </div>
+
+    <div class="mood-emoji">✨</div>
+  </div>
+
+  <!-- Journal Form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <div>
+        <h2>{{ editingId !== null ? 'Edit Journal Entry' : 'Create Journal Entry' }}</h2>
+        <p>Take a moment to record your experience.</p>
+      </div>
+
+      <button class="close-btn" (click)="showForm = false">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Entry Title</label>
+        <input
+          [(ngModel)]="newEntry.title"
+          placeholder="Give your entry a title">
+      </div>
+
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="newEntry.date">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newEntry.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>How are you feeling?</label>
+        <select [(ngModel)]="newEntry.mood">
+          <option *ngFor="let mood of moods" [value]="mood">
+            {{ mood }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tags (comma separated)</label>
+        <input
+          [ngModel]="newEntry.tags.join(', ')"
+          (ngModelChange)="newEntry.tags = $event.split(',')"
+          placeholder="work, learning, family">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Your Journal</label>
+        <textarea
+          rows="8"
+          [(ngModel)]="newEntry.content"
+          placeholder="Write about your day, thoughts, experiences, lessons and memories...">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button class="secondary-btn" (click)="showForm = false">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveEntry()">
+        {{ editingId !== null ? 'Update Entry' : 'Save Entry' }}
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Search and filters -->
+  <div class="filter-card">
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input
+        [(ngModel)]="searchText"
+        placeholder="Search title, content or tags...">
+    </div>
+
+    <select [(ngModel)]="selectedCategory">
+      <option value="All">All Categories</option>
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedMood">
+      <option value="All">All Moods</option>
+      <option *ngFor="let mood of moods" [value]="mood">
+        {{ mood }}
+      </option>
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+  <!-- Entries -->
+  <div class="entries-heading">
+    <div>
+      <h2>Journal Entries</h2>
+      <p>{{ filteredEntries.length }} entries found</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredEntries.length === 0">
+
+    <div>📔</div>
+    <h3>No journal entries found</h3>
+
+    <p *ngIf="totalEntries === 0">
+      Start writing your first journal entry.
+    </p>
+
+    <p *ngIf="totalEntries > 0">
+      Try changing your search or filters.
+    </p>
+
+    <button
+      class="primary-btn"
+      *ngIf="totalEntries === 0"
+      (click)="openAddForm()">
+      Create First Entry
+    </button>
+
+    <button
+      class="secondary-btn"
+      *ngIf="totalEntries > 0"
+      (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+  <div class="entries-grid" *ngIf="filteredEntries.length > 0">
+
+    <article class="entry-card" *ngFor="let entry of filteredEntries">
+
+      <div class="entry-top">
+        <span class="category-pill">{{ entry.category }}</span>
+        <span class="entry-date">{{ formatDate(entry.date) }}</span>
+      </div>
+
+      <h3>{{ entry.title }}</h3>
+
+      <div class="entry-mood">{{ entry.mood }}</div>
+
+      <p class="entry-content">{{ entry.content }}</p>
+
+      <div class="tags" *ngIf="entry.tags.length > 0">
+        <span *ngFor="let tag of entry.tags">#{{ tag }}</span>
+      </div>
+
+      <div class="entry-actions">
+        <button (click)="editEntry(entry)">✏️ Edit</button>
+        <button class="delete-action" (click)="deleteEntry(entry.id)">
+          🗑️ Delete
+        </button>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

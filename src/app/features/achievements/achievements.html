@@ -1,0 +1,243 @@
+<div class="achievements-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>My Achievements</h1>
+      <p>Celebrate your progress, milestones and memorable accomplishments.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Add Achievement
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span class="stat-icon">🏆</span>
+      <div>
+        <p>Total Achievements</p>
+        <h2>{{ totalAchievements }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon">📅</span>
+      <div>
+        <p>This Year</p>
+        <h2>{{ thisYearAchievements }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon">⭐</span>
+      <div>
+        <p>Major Achievements</p>
+        <h2>{{ majorAchievements }}</h2>
+      </div>
+    </div>
+
+ 
+<div class="stat-card category-stat-card">
+
+  <div class="stat-icon category-icon">
+    🎯
+  </div>
+
+  <div class="stat-content">
+    <p>Categories Covered</p>
+
+    <h2>{{ categoryCount.length }}</h2>
+
+    <div class="category-tags">
+      <span *ngFor="let category of categoryCount">
+        {{ category }}
+      </span>
+    </div>
+  </div>
+
+</div>
+
+
+  </div>
+
+  <!-- Highlight -->
+  <div class="highlight-banner">
+    <div>
+      <span>YOUR JOURNEY MATTERS</span>
+      <h2>Every achievement is progress.</h2>
+      <p>Record the small wins. Celebrate the big milestones.</p>
+    </div>
+    <div class="highlight-icon">🏅</div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <div>
+        <h2>
+          {{ editingId !== null ? 'Edit Achievement' : 'Record New Achievement' }}
+        </h2>
+        <p>Capture what you accomplished and why it matters.</p>
+      </div>
+
+      <button class="close-btn" (click)="showForm = false">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Achievement Title</label>
+        <input
+          [(ngModel)]="newAchievement.title"
+          placeholder="Example: Completed Angular Project">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newAchievement.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Achievement Date</label>
+        <input type="date" [(ngModel)]="newAchievement.date">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Achievement Level</label>
+        <select [(ngModel)]="newAchievement.level">
+          <option *ngFor="let level of levels" [value]="level">
+            {{ level }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newAchievement.description"
+          placeholder="Describe what you achieved...">
+        </textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Personal Reflection</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newAchievement.reflection"
+          placeholder="How did you feel? What did this achievement teach you?">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="showForm = false">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveAchievement()">
+        {{ editingId !== null ? 'Update Achievement' : 'Save Achievement' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-card">
+
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Search achievements...">
+
+    <select [(ngModel)]="selectedCategory">
+      <option value="All">All Categories</option>
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedLevel">
+      <option value="All">All Levels</option>
+      <option *ngFor="let level of levels" [value]="level">
+        {{ level }}
+      </option>
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+  <!-- Achievement history -->
+  <div class="history-heading">
+    <div>
+      <h2>Achievement History</h2>
+      <p>{{ filteredAchievements.length }} achievements found</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredAchievements.length === 0">
+    <div>🏆</div>
+    <h3>No achievements found</h3>
+    <p>Start recording your accomplishments and milestones.</p>
+
+    <button
+      class="primary-btn"
+      *ngIf="totalAchievements === 0"
+      (click)="openAddForm()">
+      Add First Achievement
+    </button>
+
+    <button
+      class="secondary-btn"
+      *ngIf="totalAchievements > 0"
+      (click)="clearFilters()">
+      Clear Filters
+    </button>
+  </div>
+
+  <div class="achievement-grid" *ngIf="filteredAchievements.length > 0">
+
+    <article
+      class="achievement-card"
+      *ngFor="let item of filteredAchievements">
+
+      <div class="achievement-top">
+        <span class="category-badge">{{ item.category }}</span>
+        <span class="achievement-date">{{ formatDate(item.date) }}</span>
+      </div>
+
+      <div class="trophy-icon">🏆</div>
+
+      <h3>{{ item.title }}</h3>
+
+      <span class="level-badge">{{ item.level }}</span>
+
+      <p class="description">{{ item.description }}</p>
+
+      <div class="reflection" *ngIf="item.reflection">
+        <strong>💡 Personal Reflection</strong>
+        <p>{{ item.reflection }}</p>
+      </div>
+
+      <div class="card-actions">
+        <button (click)="editAchievement(item)">✏️ Edit</button>
+        <button class="delete-btn" (click)="deleteAchievement(item.id)">
+          🗑️ Delete
+        </button>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

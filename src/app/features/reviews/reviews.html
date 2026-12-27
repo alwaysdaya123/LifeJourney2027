@@ -1,0 +1,246 @@
+<div class="reviews-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Progress Reviews</h1>
+      <p>Reflect on your progress, identify challenges and plan your next steps.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Create Review
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>📋</span>
+      <div>
+        <p>Total Reviews</p>
+        <h2>{{ totalReviews }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>📅</span>
+      <div>
+        <p>Daily Reviews</p>
+        <h2>{{ dailyReviews }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>🗓️</span>
+      <div>
+        <p>Monthly Reviews</p>
+        <h2>{{ monthlyReviews }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>⭐</span>
+      <div>
+        <p>Average Rating</p>
+        <h2>{{ averageRating }} / 10</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Review type selector -->
+  <div class="type-section">
+    <h2>Review Period</h2>
+
+    <div class="type-tabs">
+      <button
+        *ngFor="let type of reviewTypes"
+        [class.active]="selectedType === type"
+        (click)="selectType(type)">
+        {{ type }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Review Form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <div>
+        <h2>{{ editingId !== null ? 'Edit Review' : 'Create ' + selectedType + ' Review' }}</h2>
+        <p>Record your progress and plan improvements.</p>
+      </div>
+
+      <button class="close-btn" (click)="showForm = false">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Review Title</label>
+        <input
+          [(ngModel)]="newReview.title"
+          placeholder="Example: December Monthly Review">
+      </div>
+
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" [(ngModel)]="newReview.periodStart">
+      </div>
+
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="date" [(ngModel)]="newReview.periodEnd">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Overall Satisfaction: {{ newReview.rating }} / 10</label>
+        <input
+          type="range"
+          min="1"
+          max="10"
+          [(ngModel)]="newReview.rating">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Achievements</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newReview.achievements"
+          placeholder="What did you accomplish during this period?">
+        </textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Challenges</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newReview.challenges"
+          placeholder="What difficulties did you face?">
+        </textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Lessons Learned</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newReview.lessons"
+          placeholder="What did you learn?">
+        </textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Next Period Action Plan</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newReview.nextActions"
+          placeholder="What will you do next?">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="showForm = false">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveReview()">
+        {{ editingId !== null ? 'Update Review' : 'Save Review' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Search and filters -->
+  <div class="filter-card">
+
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Search reviews...">
+
+    <select [(ngModel)]="selectedFilter">
+      <option value="All">All Review Types</option>
+      <option *ngFor="let type of reviewTypes" [value]="type">
+        {{ type }}
+      </option>
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+
+  <!-- Review history -->
+  <div class="history-heading">
+    <h2>Review History</h2>
+    <p>{{ filteredReviews.length }} reviews found</p>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredReviews.length === 0">
+    <div>📝</div>
+    <h3>No reviews available</h3>
+    <p>Create your first {{ selectedType.toLowerCase() }} review.</p>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      Create Review
+    </button>
+  </div>
+
+  <div class="review-list" *ngIf="filteredReviews.length > 0">
+
+    <article class="review-card" *ngFor="let review of filteredReviews">
+
+      <div class="review-top">
+        <div>
+          <span class="type-badge">{{ review.type }}</span>
+          <h3>{{ review.title }}</h3>
+          <p class="review-date">
+            {{ formatDate(review.periodStart) }}
+            – {{ formatDate(review.periodEnd) }}
+          </p>
+        </div>
+
+        <div class="rating">
+          <strong>{{ review.rating }}/10</strong>
+          <span>Rating</span>
+        </div>
+      </div>
+
+      <div class="review-content-grid">
+
+        <div>
+          <h4>🏆 Achievements</h4>
+          <p>{{ review.achievements || 'No achievements recorded.' }}</p>
+        </div>
+
+        <div>
+          <h4>⚠️ Challenges</h4>
+          <p>{{ review.challenges || 'No challenges recorded.' }}</p>
+        </div>
+
+        <div>
+          <h4>💡 Lessons Learned</h4>
+          <p>{{ review.lessons || 'No lessons recorded.' }}</p>
+        </div>
+
+        <div>
+          <h4>🚀 Next Actions</h4>
+          <p>{{ review.nextActions || 'No action plan recorded.' }}</p>
+        </div>
+
+      </div>
+
+      <div class="review-actions">
+        <button (click)="editReview(review)">✏️ Edit</button>
+        <button class="delete-btn" (click)="deleteReview(review.id)">
+          🗑️ Delete
+        </button>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

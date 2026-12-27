@@ -1,0 +1,40 @@
+
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+    <div class="brand-logo">L</div>
+
+    <div class="brand-details">
+      <h2>LifeJourney2027</h2>
+      <p>YOUR LIFE. YOUR PROGRESS.</p>
+    </div>
+  </div>
+
+  <nav class="sidebar-navigation">
+
+    <p class="navigation-title">MAIN MENU</p>
+
+    <div class="sidebar-menu">
+
+      <a
+        *ngFor="let item of menuItems"
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        (click)="closeSidebar()">
+
+        <span class="menu-icon">{{ item.icon }}</span>
+        <span class="menu-name">{{ item.name }}</span>
+
+      </a>
+
+    </div>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <p>Make every day meaningful.</p>
+    <strong>LifeJourney2027 © 2027</strong>
+  </div>
+
+</aside>

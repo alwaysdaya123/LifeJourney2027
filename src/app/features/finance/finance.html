@@ -1,0 +1,293 @@
+<div class="finance-page">
+
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">PERSONAL MONEY MANAGEMENT</span>
+      <h1>Finance Management 💰</h1>
+      <p>Plan your savings, monitor your income and understand your expenses.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openTransactionForm()">
+      + Add Transaction
+    </button>
+  </section>
+
+  <!-- Financial summary -->
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <span>Annual Savings Target</span>
+      <h2>₹{{ annualTarget | number }}</h2>
+      <small>2027 financial goal</small>
+    </div>
+
+    <div class="summary-card green-card">
+      <span>Total Savings</span>
+      <h2>₹{{ totalSaved | number }}</h2>
+      <small>{{ savingsPercentage }}% of annual target</small>
+    </div>
+
+    <div class="summary-card">
+      <span>Total Income Recorded</span>
+      <h2>₹{{ totalIncome | number }}</h2>
+      <small>From recorded transactions</small>
+    </div>
+
+    <div class="summary-card red-card">
+      <span>Total Expenses Recorded</span>
+      <h2>₹{{ totalExpenses | number }}</h2>
+      <small>From recorded transactions</small>
+    </div>
+
+  </section>
+
+  <!-- Savings progress -->
+  <section class="finance-panel savings-overview">
+
+    <div class="panel-heading">
+      <div>
+        <h2>Annual Savings Progress</h2>
+        <p>Your savings journey towards ₹{{ annualTarget | number }}</p>
+      </div>
+
+      <button class="secondary-btn" (click)="showTargetForm = !showTargetForm">
+        Edit Targets
+      </button>
+    </div>
+
+    <div class="savings-numbers">
+      <div>
+        <span>Saved so far</span>
+        <h2>₹{{ totalSaved | number }}</h2>
+      </div>
+
+      <div>
+        <span>Remaining</span>
+        <h2>₹{{ remainingTarget | number }}</h2>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="savingsPercentage"></div>
+    </div>
+
+    <div class="progress-caption">
+      <span>{{ savingsPercentage }}% completed</span>
+      <span>Annual target: ₹{{ annualTarget | number }}</span>
+    </div>
+
+    <div class="target-editor" *ngIf="showTargetForm">
+
+      <h3>Customize Savings Plan</h3>
+
+      <div class="target-field">
+        <label>Annual savings target (₹)</label>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="annualTarget">
+      </div>
+
+      <p class="editor-note">
+        Update the monthly targets below to distribute your annual target.
+        Their total is ₹{{ totalMonthlyTarget | number }}.
+      </p>
+
+      <div class="form-actions">
+        <button class="primary-btn" (click)="saveTargetSettings()">
+          Save Annual Target
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Monthly savings -->
+  <section class="finance-panel">
+
+    <div class="panel-heading">
+      <div>
+        <h2>Monthly Savings Plan</h2>
+        <p>Edit each month's target and track actual savings.</p>
+      </div>
+    </div>
+
+    <div class="monthly-table-wrapper">
+
+      <table class="monthly-table">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Target (₹)</th>
+            <th>Actual (₹)</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let month of months">
+            <td><strong>{{ month.month }}</strong></td>
+
+            <td>
+              <input
+                class="target-input"
+                type="number"
+                min="0"
+                [ngModel]="month.target"
+                (ngModelChange)="updateMonthlyTarget(month, $event)">
+            </td>
+
+            <td class="actual-value">
+              ₹{{ month.actual | number }}
+            </td>
+
+            <td>
+              <div class="table-progress">
+                <div
+                  class="table-progress-fill"
+                  [style.width.%]="getMonthProgress(month)">
+                </div>
+              </div>
+              <small>{{ getMonthProgress(month) }}%</small>
+            </td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>₹{{ totalMonthlyTarget | number }}</strong></td>
+            <td><strong>₹{{ totalSaved | number }}</strong></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Transaction form -->
+  <section class="finance-panel transaction-form" *ngIf="showTransactionForm">
+
+    <div class="panel-heading">
+      <div>
+        <h2>Add Financial Transaction</h2>
+        <p>Record income, expenses or money saved.</p>
+      </div>
+
+      <button class="close-btn" (click)="showTransactionForm = false">
+        ✕
+      </button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label>Transaction Type</label>
+        <select [(ngModel)]="newTransaction.type">
+          <option value="Income">Income</option>
+          <option value="Expense">Expense</option>
+          <option value="Saving">Saving</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Title</label>
+        <input
+          type="text"
+          [(ngModel)]="newTransaction.title"
+          placeholder="Example: Monthly salary">
+      </div>
+
+      <div class="form-field">
+        <label>Amount (₹)</label>
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="newTransaction.amount"
+          placeholder="Enter amount">
+      </div>
+
+      <div class="form-field">
+        <label>Category</label>
+        <select [(ngModel)]="newTransaction.category">
+          <option>Salary</option>
+          <option>Business</option>
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Shopping</option>
+          <option>Education</option>
+          <option>Health</option>
+          <option>Investment</option>
+          <option>Emergency Fund</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="newTransaction.date">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-btn" (click)="saveTransaction()">
+        Save Transaction
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Transaction history -->
+  <section class="finance-panel">
+
+    <div class="panel-heading">
+      <div>
+        <h2>Recent Transactions</h2>
+        <p>Your recorded financial activities.</p>
+      </div>
+    </div>
+
+    <div class="transaction-empty" *ngIf="transactions.length === 0">
+      <span>💳</span>
+      <h3>No transactions yet</h3>
+      <p>Start recording your income, expenses and savings.</p>
+    </div>
+
+    <div class="transaction-list" *ngIf="transactions.length > 0">
+
+      <div class="transaction-row" *ngFor="let transaction of transactions">
+
+        <div class="transaction-info">
+          <strong>{{ transaction.title }}</strong>
+          <small>
+            {{ transaction.category }} · {{ transaction.date | date:'dd MMM yyyy' }}
+          </small>
+        </div>
+
+        <span
+          class="transaction-type"
+          [class.income]="transaction.type === 'Income'"
+          [class.expense]="transaction.type === 'Expense'"
+          [class.saving]="transaction.type === 'Saving'">
+          {{ transaction.type }}
+        </span>
+
+        <strong>₹{{ transaction.amount | number }}</strong>
+
+        <button
+          class="delete-btn"
+          (click)="deleteTransaction(transaction.id)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

@@ -1,0 +1,479 @@
+.health-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #172033;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.page-heading p,
+.muted {
+  color: #718096;
+  font-size: 13px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #e8edf5;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 22px;
+}
+
+.blue { background: #e8f0ff; }
+.green { background: #e6f8ed; }
+.orange { background: #fff1df; }
+.purple { background: #f1eaff; }
+
+.stat-card p {
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.stat-card h2 {
+  font-size: 21px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e5eaf2;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  padding: 14px 17px;
+  cursor: pointer;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+
+.tabs button.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.health-card,
+.form-card,
+.table-card,
+.goal-progress-card {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+.card-heading,
+.section-heading,
+.form-actions,
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-heading h3 {
+  margin-bottom: 6px;
+}
+
+.card-heading p {
+  color: #718096;
+  font-size: 12px;
+}
+
+.primary-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.primary-btn.small {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.weight-value,
+.water-value,
+.exercise-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 22px 0 8px;
+}
+
+.water-value span,
+.exercise-value span {
+  font-size: 14px;
+  color: #718096;
+  font-weight: 400;
+}
+
+.goal-summary {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #edf1f7;
+  padding-top: 13px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.text-btn {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.water-icon,
+.exercise-icon {
+  font-size: 27px;
+}
+
+.progress-track {
+  height: 10px;
+  background: #edf1f7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 17px 0 10px;
+}
+
+.progress-track.large {
+  height: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.water-fill {
+  background: #06a6d8;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.form-card h3,
+.table-card h3,
+.goal-progress-card h3 {
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.secondary-btn {
+  padding: 11px 16px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.goal-progress-card p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.goal-progress-card strong {
+  color: #2563eb;
+  font-size: 14px;
+}
+
+.record-list {
+  display: grid;
+}
+
+.record-row {
+  padding: 17px 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.record-row:last-child {
+  border-bottom: none;
+}
+
+.record-row p {
+  color: #718096;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.record-row small {
+  color: #8793a5;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.delete-btn,
+.reset-btn {
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.water-card {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.water-large-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.water-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.water-total {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 25px 0;
+}
+
+.water-total span {
+  color: #718096;
+  font-size: 18px;
+}
+
+.water-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.water-buttons button {
+  background: #eff8ff;
+  color: #0879bd;
+  border: 1px solid #c9eaff;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.water-settings {
+  border-top: 1px solid #edf1f7;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.water-settings label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.water-settings input {
+  width: 110px;
+  padding: 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+}
+
+.reset-btn {
+  margin-top: 20px;
+}
+
+.exercise-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.exercise-summary > div {
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.exercise-summary p {
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.exercise-summary h2 {
+  font-size: 21px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: #172033;
+}
+
+.empty-state div {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #718096;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid,
+  .form-grid,
+  .exercise-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .tabs button {
+    white-space: nowrap;
+  }
+
+  .water-card {
+    padding: 22px 15px;
+  }
+
+  .water-settings {
+    flex-direction: column;
+  }
+
+  .record-row {
+    align-items: flex-start;
+  }
+}

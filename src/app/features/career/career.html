@@ -1,0 +1,473 @@
+<div class="career-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Career Management</h1>
+      <p>Build your skills, manage opportunities and grow professionally.</p>
+    </div>
+  </div>
+
+  <!-- Career profile -->
+  <div class="profile-card">
+
+    <div class="profile-icon">💼</div>
+
+    <div class="profile-content">
+      <span class="profile-label">CURRENT CAREER PROFILE</span>
+
+      <h2>{{ profile.designation }}</h2>
+      <p>{{ profile.company }}</p>
+
+      <div class="profile-details">
+        <span>Experience: {{ profile.experience }}</span>
+        <span>Goal: {{ profile.careerGoal }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>📨</span>
+      <div>
+        <p>Applications</p>
+        <h2>{{ totalApplications }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>⏳</span>
+      <div>
+        <p>Active Applications</p>
+        <h2>{{ activeApplications }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>🎤</span>
+      <div>
+        <p>Interviews</p>
+        <h2>{{ totalInterviews }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>🏆</span>
+      <div>
+        <p>Selected</p>
+        <h2>{{ selectedApplications }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Skills progress -->
+  <div class="skills-overview">
+
+    <div>
+      <h3>Skills Development</h3>
+      <p>Completed skills: {{ completedSkills }} / {{ totalSkills }}</p>
+    </div>
+
+    <strong>{{ skillProgress }}%</strong>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="skillProgress">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation tabs -->
+  <div class="tabs">
+
+    <button
+      [class.active]="activeTab === 'applications'"
+      (click)="setTab('applications')">
+      📨 Job Applications
+    </button>
+
+    <button
+      [class.active]="activeTab === 'interviews'"
+      (click)="setTab('interviews')">
+      🎤 Interviews
+    </button>
+
+    <button
+      [class.active]="activeTab === 'skills'"
+      (click)="setTab('skills')">
+      🧠 Skills
+    </button>
+
+    <button
+      [class.active]="activeTab === 'certifications'"
+      (click)="setTab('certifications')">
+      🏆 Certifications
+    </button>
+
+  </div>
+
+  <!-- JOB APPLICATIONS -->
+  <section *ngIf="activeTab === 'applications'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Job Applications</h2>
+        <p>Track your applications and recruitment progress.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openApplicationForm()">
+        + Add Application
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showApplicationForm">
+
+      <h3>{{ editingApplicationId ? 'Edit Application' : 'New Application' }}</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Company</label>
+          <input
+            [(ngModel)]="newApplication.company"
+            placeholder="Company name">
+        </div>
+
+        <div class="form-group">
+          <label>Position</label>
+          <input
+            [(ngModel)]="newApplication.position"
+            placeholder="Job title">
+        </div>
+
+        <div class="form-group">
+          <label>Location</label>
+          <input
+            [(ngModel)]="newApplication.location"
+            placeholder="Bangalore">
+        </div>
+
+        <div class="form-group">
+          <label>Application Date</label>
+          <input type="date" [(ngModel)]="newApplication.appliedDate">
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select [(ngModel)]="newApplication.status">
+            <option *ngFor="let status of applicationStatuses" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn" (click)="showApplicationForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveApplication()">
+          Save Application
+        </button>
+      </div>
+
+    </div>
+
+    <div class="empty-state" *ngIf="applications.length === 0">
+      <div>📨</div>
+      <h3>No job applications yet</h3>
+      <p>Add your first application to track your job search.</p>
+    </div>
+
+    <div class="data-list" *ngIf="applications.length > 0">
+
+      <div class="data-card" *ngFor="let application of applications">
+
+        <div>
+          <h3>{{ application.position }}</h3>
+          <p>{{ application.company }} · {{ application.location }}</p>
+          <small>Applied: {{ application.appliedDate }}</small>
+        </div>
+
+        <div class="data-actions">
+          <span class="status-pill"
+            [ngClass]="application.status.toLowerCase()">
+            {{ application.status }}
+          </span>
+
+          <button (click)="editApplication(application)">✏️</button>
+          <button (click)="deleteApplication(application.id)">🗑️</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERVIEWS -->
+  <section *ngIf="activeTab === 'interviews'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Interview Tracker</h2>
+        <p>Manage scheduled interviews and outcomes.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openInterviewForm()">
+        + Add Interview
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showInterviewForm">
+
+      <h3>{{ editingInterviewId ? 'Edit Interview' : 'New Interview' }}</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Company</label>
+          <input [(ngModel)]="newInterview.company" placeholder="Company name">
+        </div>
+
+        <div class="form-group">
+          <label>Position</label>
+          <input [(ngModel)]="newInterview.position" placeholder="Job title">
+        </div>
+
+        <div class="form-group">
+          <label>Interview Date</label>
+          <input type="date" [(ngModel)]="newInterview.interviewDate">
+        </div>
+
+        <div class="form-group">
+          <label>Interview Type</label>
+          <select [(ngModel)]="newInterview.interviewType">
+            <option *ngFor="let type of interviewTypes" [value]="type">
+              {{ type }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Result</label>
+          <select [(ngModel)]="newInterview.result">
+            <option>Scheduled</option>
+            <option>Passed</option>
+            <option>Failed</option>
+            <option>Awaiting Result</option>
+            <option>Rescheduled</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn" (click)="showInterviewForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveInterview()">
+          Save Interview
+        </button>
+      </div>
+
+    </div>
+
+    <div class="empty-state" *ngIf="interviews.length === 0">
+      <div>🎤</div>
+      <h3>No interviews added</h3>
+      <p>Your scheduled interviews will appear here.</p>
+    </div>
+
+    <div class="data-list" *ngIf="interviews.length > 0">
+
+      <div class="data-card" *ngFor="let interview of interviews">
+
+        <div>
+          <h3>{{ interview.position }}</h3>
+          <p>{{ interview.company }} · {{ interview.interviewType }}</p>
+          <small>Date: {{ interview.interviewDate }}</small>
+        </div>
+
+        <div class="data-actions">
+          <span class="status-pill">{{ interview.result }}</span>
+          <button (click)="editInterview(interview)">✏️</button>
+          <button (click)="deleteInterview(interview.id)">🗑️</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section *ngIf="activeTab === 'skills'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Technical & Professional Skills</h2>
+        <p>Monitor your learning and skill development.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openSkillForm()">
+        + Add Skill
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showSkillForm">
+
+      <h3>{{ editingSkillId ? 'Edit Skill' : 'Add New Skill' }}</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Skill Name</label>
+          <input [(ngModel)]="newSkill.name" placeholder="Angular">
+        </div>
+
+        <div class="form-group">
+          <label>Proficiency</label>
+          <select [(ngModel)]="newSkill.level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+            <option>Expert</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Learning Status</label>
+          <select [(ngModel)]="newSkill.status">
+            <option *ngFor="let status of skillStatuses" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn" (click)="showSkillForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveSkill()">
+          Save Skill
+        </button>
+      </div>
+
+    </div>
+
+    <div class="data-list">
+
+      <div class="data-card" *ngFor="let skill of skills">
+
+        <div>
+          <h3>{{ skill.name }}</h3>
+          <p>Proficiency: {{ skill.level }}</p>
+          <small>{{ skill.status }}</small>
+        </div>
+
+        <div class="data-actions">
+          <button (click)="editSkill(skill)">✏️</button>
+          <button (click)="deleteSkill(skill.id)">🗑️</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section *ngIf="activeTab === 'certifications'">
+
+    <div class="section-heading">
+      <div>
+        <h2>Certifications</h2>
+        <p>Keep a record of your professional certifications.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openCertificationForm()">
+        + Add Certification
+      </button>
+    </div>
+
+    <div class="form-card" *ngIf="showCertificationForm">
+
+      <h3>{{ editingCertificationId ? 'Edit Certification' : 'New Certification' }}</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Certification Name</label>
+          <input
+            [(ngModel)]="newCertification.name"
+            placeholder="Certification name">
+        </div>
+
+        <div class="form-group">
+          <label>Provider</label>
+          <input
+            [(ngModel)]="newCertification.provider"
+            placeholder="Microsoft, Google, etc.">
+        </div>
+
+        <div class="form-group">
+          <label>Completion Date</label>
+          <input
+            type="date"
+            [(ngModel)]="newCertification.completionDate">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="secondary-btn" (click)="showCertificationForm = false">
+          Cancel
+        </button>
+
+        <button class="primary-btn" (click)="saveCertification()">
+          Save Certification
+        </button>
+      </div>
+
+    </div>
+
+    <div class="empty-state" *ngIf="certifications.length === 0">
+      <div>🏆</div>
+      <h3>No certifications recorded</h3>
+      <p>Add your completed certifications here.</p>
+    </div>
+
+    <div class="data-list" *ngIf="certifications.length > 0">
+
+      <div class="data-card" *ngFor="let certification of certifications">
+
+        <div>
+          <h3>{{ certification.name }}</h3>
+          <p>{{ certification.provider }}</p>
+          <small>Completed: {{ certification.completionDate }}</small>
+        </div>
+
+        <div class="data-actions">
+          <button (click)="editCertification(certification)">✏️</button>
+          <button (click)="deleteCertification(certification.id)">🗑️</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

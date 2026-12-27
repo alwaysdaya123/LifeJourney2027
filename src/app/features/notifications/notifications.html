@@ -1,0 +1,248 @@
+<div class="notifications-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Notifications & Reminders</h1>
+      <p>Stay on track with your goals, tasks and important dates.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openAddForm()">
+      + Create Reminder
+    </button>
+  </div>
+
+  <!-- Browser permission -->
+  <div class="permission-banner" *ngIf="browserPermission !== 'granted'">
+    <div>
+      <strong>Enable browser notifications</strong>
+      <p>
+        Allow notifications while LifeJourney2027 is open to receive
+        reminder alerts.
+      </p>
+    </div>
+
+    <button
+      class="secondary-btn"
+      (click)="enableBrowserNotifications()"
+      [disabled]="browserPermission === 'unsupported'">
+      {{ browserPermission === 'denied' ? 'Permission Blocked' : 'Enable Notifications' }}
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>🔔</span>
+      <div>
+        <p>Total Reminders</p>
+        <h2>{{ totalReminders }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>📩</span>
+      <div>
+        <p>Unread</p>
+        <h2>{{ unreadCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>⏳</span>
+      <div>
+        <p>Pending</p>
+        <h2>{{ pendingCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span>⚠️</span>
+      <div>
+        <p>Overdue</p>
+        <h2>{{ overdueCount }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Form -->
+  <div class="form-card" *ngIf="showForm">
+
+    <div class="form-heading">
+      <div>
+        <h2>{{ editingId !== null ? 'Edit Reminder' : 'Create New Reminder' }}</h2>
+        <p>Set a date and time for your reminder.</p>
+      </div>
+
+      <button class="close-btn" (click)="showForm = false">✕</button>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Reminder Title</label>
+        <input
+          [(ngModel)]="newReminder.title"
+          placeholder="Example: Complete monthly savings review">
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="newReminder.category">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="newReminder.date">
+      </div>
+
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" [(ngModel)]="newReminder.time">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="newReminder.description"
+          placeholder="Add additional reminder details...">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="showForm = false">
+        Cancel
+      </button>
+
+      <button class="primary-btn" (click)="saveReminder()">
+        {{ editingId !== null ? 'Update Reminder' : 'Save Reminder' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-card">
+
+    <input
+      [(ngModel)]="searchText"
+      placeholder="Search reminders...">
+
+    <select [(ngModel)]="selectedFilter">
+      <option value="All">All Categories</option>
+      <option *ngFor="let category of categories" [value]="category">
+        {{ category }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">All Statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">
+      Clear
+    </button>
+
+  </div>
+
+  <div class="list-heading">
+    <div>
+      <h2>Reminder List</h2>
+      <p>{{ filteredReminders.length }} reminders found</p>
+    </div>
+
+    <button
+      class="mark-all-btn"
+      *ngIf="unreadCount > 0"
+      (click)="markAllAsRead()">
+      Mark All as Read
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="filteredReminders.length === 0">
+    <div>🔔</div>
+    <h3>No reminders found</h3>
+    <p>Create a reminder to organize your upcoming activities.</p>
+  </div>
+
+  <!-- Reminder list -->
+  <div class="reminder-list" *ngIf="filteredReminders.length > 0">
+
+    <article
+      class="reminder-card"
+      *ngFor="let item of filteredReminders"
+      [class.unread]="!item.read"
+      [class.completed]="item.completed">
+
+      <div class="reminder-status">
+        <input
+          type="checkbox"
+          [checked]="item.completed"
+          (change)="toggleCompleted(item)"
+          aria-label="Mark reminder completed">
+      </div>
+
+      <div class="reminder-details">
+
+        <div class="reminder-title-row">
+          <h3>{{ item.title }}</h3>
+
+          <span class="status-badge" *ngIf="item.completed">
+            Completed
+          </span>
+
+          <span
+            class="status-badge overdue"
+            *ngIf="!item.completed && isOverdue(item)">
+            Overdue
+          </span>
+
+          <span
+            class="status-badge upcoming"
+            *ngIf="isUpcoming(item)">
+            Upcoming
+          </span>
+
+          <span class="unread-dot" *ngIf="!item.read"></span>
+        </div>
+
+        <p class="reminder-description">
+          {{ item.description || 'No additional description.' }}
+        </p>
+
+        <div class="reminder-meta">
+          <span>📁 {{ item.category }}</span>
+          <span>📅 {{ formatDate(item.date) }}</span>
+          <span>🕒 {{ item.time }}</span>
+        </div>
+
+      </div>
+
+      <div class="reminder-actions">
+        <button (click)="markAsRead(item)" *ngIf="!item.read">
+          Mark Read
+        </button>
+
+        <button (click)="editReminder(item)">✏️ Edit</button>
+
+        <button class="delete-btn" (click)="deleteReminder(item.id)">
+          🗑️
+        </button>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>
